@@ -1,6 +1,8 @@
 import chalk from "chalk";
 import ora from "ora";
-import { EAS, SchemaEncoder } from "@ethereum-attestation-service/eas-sdk";
+import { createRequire } from "module";
+// eas-sdk's ESM build uses extensionless relative imports, which Node rejects; load its CommonJS build.
+const { EAS, SchemaEncoder } = createRequire(import.meta.url)("@ethereum-attestation-service/eas-sdk") as typeof import("@ethereum-attestation-service/eas-sdk");
 import ViemProvider from "../utils/viemProvider.js";
 import { AttestationResult } from "../utils/types.js";
 import { GraphQLService } from "../utils/graphqlService.js";
