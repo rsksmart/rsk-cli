@@ -78,6 +78,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Smoke-test the built CLI
+        # tsc can succeed while the CLI fails to load its dependencies at runtime (#310).
+        run: node dist/bin/index.js --version
+
       - name: Pre upload validation
         id: pack
         run: | 
